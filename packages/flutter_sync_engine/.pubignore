@@ -1,0 +1,4 @@
+build/
+.dart_tool/
+coverage/
+pubspec.lock

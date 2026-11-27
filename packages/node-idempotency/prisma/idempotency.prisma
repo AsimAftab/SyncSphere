@@ -1,0 +1,31 @@
+enum IdempotencyStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+/// Drop-in Prisma model for @syncsphere/node-idempotency.
+/// Scoped per (organizationId, userId, method, endpoint, key) so two users
+/// never collide on a naive key or replay another user's response.
+model IdempotencyRecord {
+  id String @id @default(cuid())
+
+  organizationId String
+  userId         String
+  method         String
+  endpoint       String
+  key            String
+
+  requestHash String
+
+  status IdempotencyStatus @default(IN_PROGRESS)
+
+  responseStatus Int?
+  responseBody   Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expiresAt DateTime
+
+  @@unique([organizationId, userId, method, endpoint, key])
+  @@index([expiresAt])
+}
