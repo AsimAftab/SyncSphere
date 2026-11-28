@@ -4,13 +4,13 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:sync_sphere/src/core/mutation_handler.dart';
-import 'package:sync_sphere/src/core/sync_logger.dart';
-import 'package:sync_sphere/src/core/sync_service.dart';
-import 'package:sync_sphere/src/core/sync_status.dart';
-import 'package:sync_sphere/src/db/daos/outbox_dao.dart';
-import 'package:sync_sphere/src/db/daos/sync_state_dao.dart';
-import 'package:sync_sphere/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/core/mutation_handler.dart';
+import 'package:sync_sphere_sdk/src/core/sync_logger.dart';
+import 'package:sync_sphere_sdk/src/core/sync_service.dart';
+import 'package:sync_sphere_sdk/src/core/sync_status.dart';
+import 'package:sync_sphere_sdk/src/db/daos/outbox_dao.dart';
+import 'package:sync_sphere_sdk/src/db/daos/sync_state_dao.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
 
 const Duration kDefaultSyncTickInterval = Duration(seconds: 30);
 const String kServerSyncResource = 'server';

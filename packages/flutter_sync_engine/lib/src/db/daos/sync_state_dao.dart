@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 
-import 'package:sync_sphere/src/db/sync_database.dart';
-import 'package:sync_sphere/src/db/tables/sync_state_table.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/db/tables/sync_state_table.dart';
 
 part 'sync_state_dao.g.dart';
 

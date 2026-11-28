@@ -33,7 +33,7 @@ Pairs seamlessly with [`@syncsphere/node-idempotency`](https://github.com/AsimAf
 
 ```dart
 import 'package:dio/dio.dart';
-import 'package:sync_sphere/sync_sphere.dart';
+import 'package:sync_sphere_sdk/sync_sphere_sdk.dart';
 
 Future<void> main() async {
   final db = SyncDatabase.memory();

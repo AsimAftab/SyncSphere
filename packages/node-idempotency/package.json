@@ -1,9 +1,18 @@
 {
-  "name": "@syncsphere/node-idempotency",
+  "name": "syncsphere-node-idempotency",
   "version": "1.0.0",
   "description": "Production-grade Express Idempotency-Key replay store, lease recovery, request/file SHA-256 fingerprinting, and multipart upload hardening for offline-first mobile sync.",
   "license": "MIT",
   "author": "Asim Aftab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AsimAftab/SyncSphere.git",
+    "directory": "packages/node-idempotency"
+  },
+  "homepage": "https://github.com/AsimAftab/SyncSphere/tree/main/packages/node-idempotency",
+  "bugs": {
+    "url": "https://github.com/AsimAftab/SyncSphere/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

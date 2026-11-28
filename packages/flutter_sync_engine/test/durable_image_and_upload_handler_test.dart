@@ -6,7 +6,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
-import 'package:sync_sphere/sync_sphere.dart';
+import 'package:sync_sphere_sdk/sync_sphere_sdk.dart';
 
 const List<int> _kValidJpegBytes = <int>[
   0xff,

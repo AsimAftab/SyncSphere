@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 
-import 'package:sync_sphere/src/db/sync_database.dart';
-import 'package:sync_sphere/src/db/tables/mutation_outbox_table.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/db/tables/mutation_outbox_table.dart';
 
 part 'outbox_dao.g.dart';
 

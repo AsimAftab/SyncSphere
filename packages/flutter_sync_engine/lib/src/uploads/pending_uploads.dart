@@ -2,13 +2,13 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
-import 'package:sync_sphere/src/core/queued_write.dart';
-import 'package:sync_sphere/src/db/daos/outbox_dao.dart';
-import 'package:sync_sphere/src/db/daos/pending_uploads_dao.dart';
-import 'package:sync_sphere/src/db/sync_database.dart';
-import 'package:sync_sphere/src/db/tables/mutation_outbox_table.dart';
-import 'package:sync_sphere/src/db/tables/pending_uploads_table.dart';
-import 'package:sync_sphere/src/uploads/durable_image_storage.dart';
+import 'package:sync_sphere_sdk/src/core/queued_write.dart';
+import 'package:sync_sphere_sdk/src/db/daos/outbox_dao.dart';
+import 'package:sync_sphere_sdk/src/db/daos/pending_uploads_dao.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/db/tables/mutation_outbox_table.dart';
+import 'package:sync_sphere_sdk/src/db/tables/pending_uploads_table.dart';
+import 'package:sync_sphere_sdk/src/uploads/durable_image_storage.dart';
 
 /// Outbox operation key for queued photo/file slot mutations.
 const String kImageUploadOperation = 'uploads.image';

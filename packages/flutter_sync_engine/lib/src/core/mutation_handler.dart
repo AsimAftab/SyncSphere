@@ -6,7 +6,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 
-import 'package:sync_sphere/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
 
 /// Fully prepared request body and Dio options for one outbox attempt.
 ///

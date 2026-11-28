@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
-import 'package:sync_sphere/src/core/server_unreachable.dart';
-import 'package:sync_sphere/src/db/sync_database.dart';
-import 'package:sync_sphere/src/db/tables/lookup_cache_table.dart';
+import 'package:sync_sphere_sdk/src/core/server_unreachable.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/db/tables/lookup_cache_table.dart';
 
 part 'lookup_cache_dao.g.dart';
 

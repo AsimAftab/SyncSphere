@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sync_sphere/sync_sphere.dart';
+import 'package:sync_sphere_sdk/sync_sphere_sdk.dart';
 
 void main() {
   late SyncDatabase db;

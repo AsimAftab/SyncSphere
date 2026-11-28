@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:sync_sphere/src/core/server_message_filter.dart';
+import 'package:sync_sphere_sdk/src/core/server_message_filter.dart';
 
 /// Coarse failure classification for UI rendering and retry decisions.
 enum SyncFailureKind {

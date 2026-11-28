@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:sync_sphere/src/core/mutation_handler.dart';
-import 'package:sync_sphere/src/db/daos/outbox_dao.dart';
-import 'package:sync_sphere/src/db/daos/pending_uploads_dao.dart';
-import 'package:sync_sphere/src/db/sync_database.dart';
-import 'package:sync_sphere/src/records/offline_records.dart';
+import 'package:sync_sphere_sdk/src/core/mutation_handler.dart';
+import 'package:sync_sphere_sdk/src/db/daos/outbox_dao.dart';
+import 'package:sync_sphere_sdk/src/db/daos/pending_uploads_dao.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/records/offline_records.dart';
 
 typedef ReverseGeocoder = Future<String?> Function(double lat, double lng);
 typedef RequestBodyTransform = Future<Map<String, dynamic>> Function(

@@ -8,7 +8,7 @@ import 'dart:math';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import 'package:sync_sphere/src/uploads/image_validation.dart';
+import 'package:sync_sphere_sdk/src/uploads/image_validation.dart';
 
 const String kDurableImageDirectory = 'feature_images';
 

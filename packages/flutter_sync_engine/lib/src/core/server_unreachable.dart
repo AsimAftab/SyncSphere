@@ -3,7 +3,7 @@ import 'dart:io' show IOException;
 
 import 'package:dio/dio.dart';
 
-import 'package:sync_sphere/src/core/sync_exceptions.dart';
+import 'package:sync_sphere_sdk/src/core/sync_exceptions.dart';
 
 /// Whether [error] means the server could not be reached, or could not
 /// answer, rather than that it gave a definitive refusal (`4xx`).

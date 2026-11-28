@@ -3,14 +3,14 @@ import 'dart:math';
 
 import 'package:dio/dio.dart';
 
-import 'package:sync_sphere/src/core/mutation_handler.dart';
-import 'package:sync_sphere/src/core/server_message_filter.dart';
-import 'package:sync_sphere/src/core/sync_exceptions.dart';
-import 'package:sync_sphere/src/core/sync_failure.dart';
-import 'package:sync_sphere/src/core/sync_logger.dart';
-import 'package:sync_sphere/src/core/sync_status.dart';
-import 'package:sync_sphere/src/db/daos/outbox_dao.dart';
-import 'package:sync_sphere/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/core/mutation_handler.dart';
+import 'package:sync_sphere_sdk/src/core/server_message_filter.dart';
+import 'package:sync_sphere_sdk/src/core/sync_exceptions.dart';
+import 'package:sync_sphere_sdk/src/core/sync_failure.dart';
+import 'package:sync_sphere_sdk/src/core/sync_logger.dart';
+import 'package:sync_sphere_sdk/src/core/sync_status.dart';
+import 'package:sync_sphere_sdk/src/db/daos/outbox_dao.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
 
 const int kDefaultMaxAttempts = 6;
 const Duration kDefaultBaseBackoff = Duration(seconds: 4);

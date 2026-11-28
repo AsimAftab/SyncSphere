@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:sync_sphere/sync_sphere.dart';
+import 'package:sync_sphere_sdk/sync_sphere_sdk.dart';
 
 Future<void> main() async {
   // 1. Initialize the local SQLite/Drift database

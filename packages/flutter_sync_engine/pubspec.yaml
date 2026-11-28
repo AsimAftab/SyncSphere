@@ -1,4 +1,4 @@
-name: sync_sphere
+name: sync_sphere_sdk
 description: Offline-first mutation outbox, Idempotency-Key retry engine, optimistic record overlay, and durable multipart upload queue for Flutter & Dio.
 version: 1.0.0
 homepage: https://github.com/AsimAftab/SyncSphere

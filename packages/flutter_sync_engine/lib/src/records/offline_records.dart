@@ -2,12 +2,12 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart';
 
-import 'package:sync_sphere/src/core/queued_write.dart';
-import 'package:sync_sphere/src/db/daos/lookup_cache_dao.dart';
-import 'package:sync_sphere/src/db/daos/outbox_dao.dart';
-import 'package:sync_sphere/src/db/daos/pending_uploads_dao.dart';
-import 'package:sync_sphere/src/db/sync_database.dart';
-import 'package:sync_sphere/src/db/tables/mutation_outbox_table.dart';
+import 'package:sync_sphere_sdk/src/core/queued_write.dart';
+import 'package:sync_sphere_sdk/src/db/daos/lookup_cache_dao.dart';
+import 'package:sync_sphere_sdk/src/db/daos/outbox_dao.dart';
+import 'package:sync_sphere_sdk/src/db/daos/pending_uploads_dao.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/db/tables/mutation_outbox_table.dart';
 
 /// Body key marking a queued write whose address or derived field is pending
 /// online enrichment. Local only: stripped before the request is sent.

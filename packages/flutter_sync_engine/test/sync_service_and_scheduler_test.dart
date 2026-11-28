@@ -10,7 +10,7 @@ import 'package:drift/drift.dart' hide isNotNull, isNull;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:sync_sphere/sync_sphere.dart';
+import 'package:sync_sphere_sdk/sync_sphere_sdk.dart';
 
 class _MockConnectivity extends Mock implements Connectivity {}
 

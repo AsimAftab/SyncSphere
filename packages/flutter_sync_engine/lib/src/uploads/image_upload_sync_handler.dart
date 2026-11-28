@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:path/path.dart' as p;
 
-import 'package:sync_sphere/src/core/mutation_handler.dart';
-import 'package:sync_sphere/src/db/daos/outbox_dao.dart';
-import 'package:sync_sphere/src/db/daos/pending_uploads_dao.dart';
-import 'package:sync_sphere/src/db/sync_database.dart';
-import 'package:sync_sphere/src/db/tables/pending_uploads_table.dart';
-import 'package:sync_sphere/src/uploads/durable_image_storage.dart';
-import 'package:sync_sphere/src/uploads/image_validation.dart';
-import 'package:sync_sphere/src/uploads/pending_uploads.dart';
+import 'package:sync_sphere_sdk/src/core/mutation_handler.dart';
+import 'package:sync_sphere_sdk/src/db/daos/outbox_dao.dart';
+import 'package:sync_sphere_sdk/src/db/daos/pending_uploads_dao.dart';
+import 'package:sync_sphere_sdk/src/db/sync_database.dart';
+import 'package:sync_sphere_sdk/src/db/tables/pending_uploads_table.dart';
+import 'package:sync_sphere_sdk/src/uploads/durable_image_storage.dart';
+import 'package:sync_sphere_sdk/src/uploads/image_validation.dart';
+import 'package:sync_sphere_sdk/src/uploads/pending_uploads.dart';
 
 /// Sends one queued photo/file change (`PendingUploadQueue`), resolving
 /// `local_<uuid>` record IDs via [IdRemaps] and building a fresh multipart

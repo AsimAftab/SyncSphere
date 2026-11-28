@@ -1,10 +1,10 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:sync_sphere/src/core/server_unreachable.dart';
-import 'package:sync_sphere/src/core/sync_logger.dart';
-import 'package:sync_sphere/src/core/sync_scheduler.dart';
-import 'package:sync_sphere/src/db/tables/mutation_outbox_table.dart';
+import 'package:sync_sphere_sdk/src/core/server_unreachable.dart';
+import 'package:sync_sphere_sdk/src/core/sync_logger.dart';
+import 'package:sync_sphere_sdk/src/core/sync_scheduler.dart';
+import 'package:sync_sphere_sdk/src/db/tables/mutation_outbox_table.dart';
 
 /// Re-fetches what one module keeps on the device for offline use.
 class OfflineRefresher {
