@@ -1,6 +1,6 @@
 # SyncSphere Architecture & Protocol Specification
 
-SyncSphere is a full-stack offline-first synchronization and idempotency engine extracted from **SalesSphere ERP**. It pairs a Flutter/Dart client engine (`sync_sphere`) with an Express/Node.js server middleware (`@syncsphere/node-idempotency`) to guarantee exactly-once mutation semantics, optimistic `local_<uuid>` entity graphs, durable multipart photo uploads, and sanitized user-facing error reporting over unreliable mobile networks.
+SyncSphere is a full-stack offline-first synchronization and idempotency engine extracted from **SalesSphere ERP**. It pairs a Flutter/Dart client engine (`sync_sphere`) with an Express/Node.js server middleware (`syncsphere-node-idempotency`) to guarantee exactly-once mutation semantics, optimistic `local_<uuid>` entity graphs, durable multipart photo uploads, and sanitized user-facing error reporting over unreliable mobile networks.
 
 ---
 
@@ -9,10 +9,10 @@ SyncSphere is a full-stack offline-first synchronization and idempotency engine 
 1. [The Offline Field-Ops Problem](#1-the-offline-field-ops-problem)
 2. [Protocol State Machines](#2-protocol-state-machines)
    - [Client Outbox State Machine (`sync_sphere`)](#21-client-outbox-state-machine-sync_sphere)
-   - [Server Idempotency State Machine (`@syncsphere/node-idempotency`)](#22-server-idempotency-state-machine-syncspherenode-idempotency)
+   - [Server Idempotency State Machine (`syncsphere-node-idempotency`)](#22-server-idempotency-state-machine-syncspherenode-idempotency)
 3. [Failure-Mode Matrix](#3-failure-mode-matrix)
 4. [SalesSphere ERP Extraction & Integration Guide](#4-salessphere-erp-extraction--integration-guide)
-   - [Backend Mapping (`SalesSphereERP-Backend` -> `@syncsphere/node-idempotency`)](#41-backend-mapping-salessphereerp-backend---syncspherenode-idempotency)
+   - [Backend Mapping (`SalesSphereERP-Backend` -> `syncsphere-node-idempotency`)](#41-backend-mapping-salessphereerp-backend---syncspherenode-idempotency)
    - [Flutter Mapping (`SalesSphereERP-App` -> `sync_sphere`)](#42-flutter-mapping-salessphereerp-app---sync_sphere)
    - [Integration Blueprint](#43-integration-blueprint)
 
@@ -25,7 +25,7 @@ Field sales representatives, delivery drivers, and collection agents operate in 
 ### 1.1 Lost Responses on Flaky Networks & Duplicate Financial Mutations
 A client sends `POST /collections` with a ₹25,000 payment receipt. The server commits the ledger transaction and emits `201 Created`, but the cellular radio drops the TCP connection before the response packets reach the device.
 - **Without SyncSphere**: The client sees a socket timeout, retries the `POST`, and double-credits the customer's ledger.
-- **With SyncSphere**: Every queued mutation mints a UUID v4 `Idempotency-Key` persisted in SQLite (`MutationOutbox`). When the retry arrives, `@syncsphere/node-idempotency` verifies the SHA-256 request fingerprint and replays the original `201 Created` body verbatim with `Idempotent-Replay: true` without re-invoking the controller.
+- **With SyncSphere**: Every queued mutation mints a UUID v4 `Idempotency-Key` persisted in SQLite (`MutationOutbox`). When the retry arrives, `syncsphere-node-idempotency` verifies the SHA-256 request fingerprint and replays the original `201 Created` body verbatim with `Idempotent-Replay: true` without re-invoking the controller.
 
 ### 1.2 `local_<uuid>` Parent-Child Dependency Chains
 Field reps rarely perform isolated single-table writes while offline. A typical offline visit involves:
@@ -94,7 +94,7 @@ The client outbox (`MutationOutbox` table managed by `OutboxDao` and drained by 
 
 ---
 
-### 2.2 Server Idempotency State Machine (`@syncsphere/node-idempotency`)
+### 2.2 Server Idempotency State Machine (`syncsphere-node-idempotency`)
 
 Every protected route scopes keys to the 5-tuple `(organizationId, userId, method, endpoint, key)` and computes a deterministic SHA-256 `requestHash` over `{ method, endpoint, params, query, body, file, files }` (including `sha256(req.file.buffer)`).
 
@@ -152,9 +152,9 @@ Mount `idempotency({ endpoint })` as the **last middleware before the controller
 
 ## 3. Failure-Mode Matrix
 
-The table below maps every transport, protocol, validation, and process-crash scenario to the exact coordinated behavior across `@syncsphere/node-idempotency` and `sync_sphere`.
+The table below maps every transport, protocol, validation, and process-crash scenario to the exact coordinated behavior across `syncsphere-node-idempotency` and `sync_sphere`.
 
-| Failure Scenario | Trigger / Condition | Server Behavior (`@syncsphere/node-idempotency`) | Client Behavior (`sync_sphere`) | Final Recovery Outcome |
+| Failure Scenario | Trigger / Condition | Server Behavior (`syncsphere-node-idempotency`) | Client Behavior (`sync_sphere`) | Final Recovery Outcome |
 | --- | --- | --- | --- | --- |
 | **Pre-flight Offline** | Device has no connectivity or throws `OfflineException` before socket write. | Request never reaches server; no `IdempotencyRecord` created. | Caught in `SyncService._processOne`. Calls `releaseUnsentClaim` (`attempts = MAX(attempts - 1, 0)`, `deferUntil = now + 30s`). Does **not** call `onNoResponse`. Stops drain loop. | Retries cleanly with `attempts == 0` when `SyncScheduler` detects connectivity restoration. |
 | **Mid-flight Socket Drop** | Request bytes sent; TCP socket drops or times out before HTTP response headers arrive. | If controller finishes, transitions to `COMPLETED` (7d TTL). If client disconnect aborts response stream (`!res.writableEnded`), calls `store.release()`. | `_isNoResponseTransportFailure` is true and error is not `OfflineException`. Invokes `NoResponseMutationHandler.onNoResponse`, then `releaseUnsentClaim` (+30s deferral) and pauses drain. | Next drain sends identical `Idempotency-Key`; server either replays stored `201` (`Idempotent-Replay: true`) or executes freshly if released. |
@@ -173,9 +173,9 @@ The table below maps every transport, protocol, validation, and process-crash sc
 
 SyncSphere was extracted directly from the production **SalesSphere ERP** codebase (`SalesSphereERP-Backend` and `SalesSphereERP-App`) to decouple generic offline-first sync infrastructure from ERP domain modules (Parties, Collections, Orders, Expense Claims, Attendance, Tour Plans, and Purchase Invoices).
 
-### 4.1 Backend Mapping (`SalesSphereERP-Backend` -> `@syncsphere/node-idempotency`)
+### 4.1 Backend Mapping (`SalesSphereERP-Backend` -> `syncsphere-node-idempotency`)
 
-| `SalesSphereERP-Backend` Source | `@syncsphere/node-idempotency` Module | Role & Extraction Notes |
+| `SalesSphereERP-Backend` Source | `syncsphere-node-idempotency` Module | Role & Extraction Notes |
 | --- | --- | --- |
 | `prisma/schema.prisma` (`model IdempotencyRecord`, `enum IdempotencyStatus`) | `prisma/idempotency.prisma` | Identical schema (`@@unique([organizationId, userId, method, endpoint, key])`, `@@index([expiresAt])`). |
 | `src/middleware/idempotency.middleware.ts` | `src/middleware.ts` (`createIdempotencyMiddleware`), `src/fingerprint.ts` (`fingerprintRequest`, `stableStringify`) | Decoupled from global `prisma` singleton and `req.user` via `IdempotencyStore` interface and configurable `resolveScope`. |
@@ -198,7 +198,7 @@ SyncSphere was extracted directly from the production **SalesSphere ERP** codeba
 
 ### 4.3 Integration Blueprint
 
-#### Step 1: Wire `SalesSphereERP-Backend` with `@syncsphere/node-idempotency`
+#### Step 1: Wire `SalesSphereERP-Backend` with `syncsphere-node-idempotency`
 
 ```ts
 import { Prisma } from '@prisma/client';
@@ -208,7 +208,7 @@ import {
   imageUpload,
   startIdempotencyPruner,
   syncSphereErrorHandler,
-} from '@syncsphere/node-idempotency';
+} from 'syncsphere-node-idempotency';
 import { prisma } from './config/database.js';
 import { logger } from './config/logger.js';
 

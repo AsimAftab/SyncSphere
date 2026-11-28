@@ -8,7 +8,7 @@ Battle-tested offline-first mutation outbox, `Idempotency-Key` replay store, opt
 
 | Package | Registry | Path | Description |
 | --- | --- | --- | --- |
-| **`@syncsphere/node-idempotency`** | npm | [`packages/node-idempotency`](./packages/node-idempotency) | Express `Idempotency-Key` middleware, SHA-256 request & file buffer fingerprinting, 60s lease CAS takeover, Prisma & InMemory stores, and JPEG/PNG magic-byte Multer upload hardening. |
+| **`syncsphere-node-idempotency`** | npm | [`packages/node-idempotency`](./packages/node-idempotency) | Express `Idempotency-Key` middleware, SHA-256 request & file buffer fingerprinting, 60s lease CAS takeover, Prisma & InMemory stores, and JPEG/PNG magic-byte Multer upload hardening. |
 | **`sync_sphere`** | pub.dev | [`packages/flutter_sync_engine`](./packages/flutter_sync_engine) | Flutter/Dart SQLite (Drift) mutation outbox, FIFO retry engine with exponential backoff, `local_<uuid>` optimistic record overlay & write coalescing, and durable multipart photo queue. |
 
 ---
@@ -16,7 +16,7 @@ Battle-tested offline-first mutation outbox, `Idempotency-Key` replay store, opt
 ## End-to-End Architecture
 
 ```text
-Flutter App (sync_sphere)                               Node Backend (@syncsphere/node-idempotency)
+Flutter App (sync_sphere)                               Node Backend (syncsphere-node-idempotency)
 ─────────────────────────                               ───────────────────────────────────────────
 1. Offline Create ("Himalayan Traders")
    ├─ Mints `local_<uuid>` + `Idempotency-Key`
@@ -58,7 +58,7 @@ From the monorepo root, run the verification script to confirm both packages pas
 powershell -ExecutionPolicy Bypass -File C:\Users\asima\Desktop\Projects\Side-Quests\SyncSphere\scripts\verify-all.ps1
 ```
 
-### 1. Publish `@syncsphere/node-idempotency` to npm
+### 1. Publish `syncsphere-node-idempotency` to npm
 
 Ensure you are authenticated with npm (`npm whoami` or `npm login`), then publish the public scoped package:
 

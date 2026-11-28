@@ -4,7 +4,7 @@
     Pre-publish verification suite for the SyncSphere monorepo.
 .DESCRIPTION
     Runs typechecking, builds, unit/integration tests, and package publish dry-runs
-    across both @syncsphere/node-idempotency (npm) and sync_sphere (pub.dev),
+    across both syncsphere-node-idempotency (npm) and sync_sphere (pub.dev),
     then prints a consolidated pass/fail summary for morning publishing.
 #>
 
@@ -68,20 +68,20 @@ function Invoke-VerificationStep {
 
 Write-Host "Starting SyncSphere Pre-Publish Verification Suite..." -ForegroundColor White
 
-# 1. @syncsphere/node-idempotency checks
-Invoke-VerificationStep -Package '@syncsphere/node-idempotency' -StepName 'npm run typecheck' -WorkingDirectory $NodePkgDir -Command {
+# 1. syncsphere-node-idempotency checks
+Invoke-VerificationStep -Package 'syncsphere-node-idempotency' -StepName 'npm run typecheck' -WorkingDirectory $NodePkgDir -Command {
     npm run typecheck
 }
 
-Invoke-VerificationStep -Package '@syncsphere/node-idempotency' -StepName 'npm run build' -WorkingDirectory $NodePkgDir -Command {
+Invoke-VerificationStep -Package 'syncsphere-node-idempotency' -StepName 'npm run build' -WorkingDirectory $NodePkgDir -Command {
     npm run build
 }
 
-Invoke-VerificationStep -Package '@syncsphere/node-idempotency' -StepName 'npm test' -WorkingDirectory $NodePkgDir -Command {
+Invoke-VerificationStep -Package 'syncsphere-node-idempotency' -StepName 'npm test' -WorkingDirectory $NodePkgDir -Command {
     npm test
 }
 
-Invoke-VerificationStep -Package '@syncsphere/node-idempotency' -StepName 'npm pack --dry-run' -WorkingDirectory $NodePkgDir -Command {
+Invoke-VerificationStep -Package 'syncsphere-node-idempotency' -StepName 'npm pack --dry-run' -WorkingDirectory $NodePkgDir -Command {
     npm pack --dry-run
 }
 

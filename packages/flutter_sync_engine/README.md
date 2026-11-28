@@ -2,7 +2,7 @@
 
 Offline-first mutation outbox, `Idempotency-Key` retry engine, optimistic `local_<uuid>` record overlay, write coalescing, and durable multipart upload queue for Flutter (`Drift` + `Dio` + `Riverpod`).
 
-Pairs seamlessly with [`@syncsphere/node-idempotency`](https://github.com/AsimAftab/SyncSphere/tree/main/packages/node-idempotency) on the backend.
+Pairs seamlessly with [`syncsphere-node-idempotency`](https://github.com/AsimAftab/SyncSphere/tree/main/packages/node-idempotency) on the backend.
 
 ---
 

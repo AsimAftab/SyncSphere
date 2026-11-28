@@ -1,4 +1,4 @@
-# `@syncsphere/node-idempotency`
+# `syncsphere-node-idempotency`
 
 Production-grade Express `Idempotency-Key` replay middleware, SHA-256 request & multipart file buffer fingerprinting, 60-second lease recovery with optimistic compare-and-set (CAS), fail-open store degradation, and magic-byte multipart upload hardening.
 
@@ -21,7 +21,7 @@ Designed as the server-side counterpart to the Flutter [`sync_sphere`](../flutte
 ## Installation
 
 ```bash
-npm install @syncsphere/node-idempotency
+npm install syncsphere-node-idempotency
 ```
 
 ---
@@ -39,7 +39,7 @@ import {
   responseEnvelope,
   syncSphereErrorHandler,
   startIdempotencyPruner,
-} from '@syncsphere/node-idempotency';
+} from 'syncsphere-node-idempotency';
 import { prisma } from './db/client.js';
 
 const app = express();
@@ -84,7 +84,7 @@ app.use(syncSphereErrorHandler);
 
 ## Storage Adapters
 
-`@syncsphere/node-idempotency` ships with three built-in `IdempotencyStore` implementations:
+`syncsphere-node-idempotency` ships with three built-in `IdempotencyStore` implementations:
 
 | Adapter | Use Case | Expiration Strategy |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ import Redis from 'ioredis';
 import {
   createIdempotencyMiddleware,
   RedisIdempotencyStore,
-} from '@syncsphere/node-idempotency';
+} from 'syncsphere-node-idempotency';
 
 const redis = new Redis(process.env.REDIS_URL!);
 const store = new RedisIdempotencyStore(redis, {
